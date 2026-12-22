@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#d8dce2">
+<title>Avengers: Secret Wars | Cuenta regresiva</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Arial,Helvetica,sans-serif}
+body{min-height:100vh;color:#f8f9fc;background:#090c12;overflow:hidden}
+.scene{min-height:100vh;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px 18px;background:
+radial-gradient(ellipse at 50% 28%,#ffffffaa 0%,#cbd1d9a8 8%,#68717e55 25%,transparent 48%),
+linear-gradient(180deg,#dfe3e8 0%,#8d96a2 20%,#303946 48%,#0b1019 78%,#05070b 100%)}
+.scene:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 7%,#fff1 7.1% 7.2%,transparent 7.3% 15%);opacity:.35}
+.scene:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#05070b99,transparent 45%,#05070b99),linear-gradient(0deg,#03050beF 0%,transparent 60%);pointer-events:none}
+.light{position:absolute;width:75vw;height:75vw;max-width:650px;max-height:650px;border-radius:50%;background:#fff;filter:blur(100px);opacity:.18;top:-28%;left:50%;transform:translateX(-50%)}
+.monarch{position:absolute;bottom:-5%;left:50%;transform:translateX(-50%);width:min(78vw,440px);height:68vh;opacity:.88;filter:drop-shadow(0 0 30px #dbe5f555)}
+.hood{position:absolute;top:0;left:19%;width:62%;height:40%;background:linear-gradient(100deg,#202630,#aeb7c2 42%,#303946 75%,#111720);clip-path:polygon(50% 0,90% 25%,100% 100%,0 100%,10% 25%);border:2px solid #e8edf2}
+.mask{position:absolute;top:17%;left:32%;width:36%;height:23%;background:linear-gradient(110deg,#697481,#e7ebef 45%,#56616d);clip-path:polygon(15% 0,85% 0,100% 75%,50% 100%,0 75%);box-shadow:inset 0 0 20px #101722}
+.mask:before{content:"";position:absolute;left:12%;right:12%;top:34%;height:5px;background:#10151c;box-shadow:0 0 12px #dce7f4}
+.mask:after{content:"";position:absolute;left:48%;top:8%;height:85%;width:4px;background:#303944}
+.shoulders{position:absolute;top:37%;left:0;width:100%;height:63%;background:linear-gradient(100deg,#101720,#7f8996 32%,#d9dee4 49%,#68727f 67%,#0b111a);clip-path:polygon(30% 0,70% 0,100% 23%,87% 100%,13% 100%,0 23%)}
+.chest{position:absolute;top:45%;left:34%;width:32%;height:39%;background:linear-gradient(100deg,#29323e,#d6dce3 48%,#394451);clip-path:polygon(0 0,100% 0,82% 100%,18% 100%);border:1px solid #f3f6fa}
+.content{z-index:2;position:relative;width:min(100%,650px);margin-top:4vh;text-shadow:0 3px 18px #000}
+.eyebrow{font-size:.72rem;letter-spacing:.42em;font-weight:bold;color:#e8edf2}
+h1{font-size:clamp(2.8rem,12vw,6rem);line-height:.88;margin:18px 0 8px;letter-spacing:-.06em}
+h1 span{display:block;font-size:.36em;letter-spacing:.35em;margin-top:16px;color:#dce2e9}
+.tag{letter-spacing:.25em;text-transform:uppercase;font-size:.72rem;color:#d8dfe8;margin:22px 0}
+.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:28px auto 0}
+.unit{padding:14px 4px;border:1px solid #e9edf477;background:#11182199;backdrop-filter:blur(8px)}
+.num{font-size:clamp(1.8rem,7vw,3.3rem);font-weight:800;font-variant-numeric:tabular-nums}
+.lbl{font-size:.6rem;letter-spacing:.18em;color:#d7dfe8;margin-top:5px}
+.date{font-size:.85rem;letter-spacing:.18em;margin-top:24px;color:#e8edf2}
+.foot{font-size:.65rem;color:#c3cad3;margin-top:24px}
+@media(max-width:420px){.monarch{width:100vw;height:60vh}.timer{gap:5px}.unit{padding:12px 2px}.lbl{font-size:.52rem}}
+</style>
+</head>
+<body>
+<div class="scene">
+  <div class="light"></div>
+  <div class="monarch" aria-hidden="true"><div class="shoulders"></div><div class="hood"></div><div class="mask"></div><div class="chest"></div></div>
+  <main class="content">
+    <div class="eyebrow">EL MULTIVERSO SE INCLINA</div>
+    <h1>AVENGERS<span>SECRET WARS</span></h1>
+    <div class="tag">El reinado está por comenzar</div>
+    <section class="timer" aria-label="Cuenta regresiva">
+      <div class="unit"><div class="num" id="days">000</div><div class="lbl">DÍAS</div></div>
+      <div class="unit"><div class="num" id="hours">00</div><div class="lbl">HORAS</div></div>
+      <div class="unit"><div class="num" id="minutes">00</div><div class="lbl">MINUTOS</div></div>
+      <div class="unit"><div class="num" id="seconds">00</div><div class="lbl">SEGUNDOS</div></div>
+    </section>
+    <div class="date">17 · 12 · 2027</div>
+    <div class="foot">CUENTA REGRESIVA · HORA LOCAL DEL DISPOSITIVO</div>
+  </main>
+</div>
+<script>
+const estreno=new Date("2027-12-17T00:00:00");
+function tick(){let t=Math.max(0,estreno-Date.now());const d=Math.floor(t/86400000);t%=86400000;const h=Math.floor(t/3600000);t%=3600000;const m=Math.floor(t/60000);const s=Math.floor((t%60000)/1000);document.getElementById("days").textContent=String(d).padStart(3,"0");document.getElementById("hours").textContent=String(h).padStart(2,"0");document.getElementById("minutes").textContent=String(m).padStart(2,"0");document.getElementById("seconds").textContent=String(s).padStart(2,"0")}
+tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
